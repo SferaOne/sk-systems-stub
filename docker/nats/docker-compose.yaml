@@ -1,0 +1,35 @@
+#version: '3.7'
+services:
+  nats-engine:
+    build:
+      dockerfile: ./nats/dockerfile
+      target: develop
+      context: .
+    container_name: ${APP_NAME:-app}-${APP_ENV:-dev}-nats
+    command:
+      - "--jetstream"
+      - "--store_dir=/data/jetstream"
+      - "--http_port=8222"
+    ports:
+      - ${NATS_4222:-4222}:4222
+      - ${NATS_6222:-6222}:6222
+      - ${NATS_8222:-8222}:8222
+    tty: true
+    volumes:
+      - nats-data:/data
+    restart: on-failure
+
+  nats-ui:
+    image: ghcr.io/nats-nui/nui:latest
+    container_name: ${APP_NAME:-app}-${APP_ENV:-dev}-nats-ui
+
+    ports:
+      - "${NATS_UI_PORT:-31311}:31311"
+
+    depends_on:
+      - nats-engine
+
+    restart: on-failure
+
+volumes:
+  nats-data:

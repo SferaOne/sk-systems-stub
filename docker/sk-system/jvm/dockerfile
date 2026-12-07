@@ -1,0 +1,29 @@
+FROM openjdk:21-ea-jdk-slim AS base
+ENV DEBIAN_FRONTEND noninteractive
+RUN apt update && apt -y upgrade
+ENV TZ=Europe/Moscow
+
+
+#RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates fontconfig fonts-dejavu-core fonts-liberation fonts-noto-core && rm -rf /var/lib/apt/lists/*
+#RUN apt-get update && apt-get install libfontconfig-dev -y --no-install-recommends 
+
+COPY ./scripts/entrypoint.sh /opt/entrypoint.sh
+RUN chmod +x /opt/entrypoint.sh
+
+FROM base AS final
+RUN apt install -y mc
+
+
+WORKDIR /app
+EXPOSE 8080
+EXPOSE 8081
+EXPOSE 8090
+EXPOSE 8092
+EXPOSE 8093
+EXPOSE 8095
+EXPOSE 8096
+EXPOSE 8190
+
+
+
+ENTRYPOINT ["sh", "-c", "/opt/entrypoint.sh"]

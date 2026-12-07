@@ -1,0 +1,26 @@
+#version: '3.8'
+services:
+  java-machine:
+    build:
+      dockerfile: ./jvm/dockerfile
+      target: final
+      context: .
+    container_name: ${APP_NAME:-app}-${APP_ENV:-dev}-java21
+    tty: true
+    ports:
+      - ${PWS_PORT:-8080}:8080
+      - ${PPS_PORT:-8081}:8081
+      - ${PGW_PORT:-8082}:8082
+      - ${PIS_PORT:-8083}:8083
+      - ${RST_PORT:-8084}:8084
+      - ${SOB_PORT:-8085}:8085
+      - ${PDS_PORT:-8093}:8093
+      - ${IOS_PORT:-8092}:8092
+      - ${CPS_PORT:-8090}:8090
+      - ${PRDS_PORT:-8095}:8095
+      - ${PRES_PORT:-8096}:8096
+#      - ${PDF_PORT:-8180}:8180
+      - ${FSS_PORT:-8190}:8190
+    volumes:
+      - ${APP_PATH:-./app}:/app
+    working_dir: /app

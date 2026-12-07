@@ -1,0 +1,24 @@
+[submodule "customer-profile-service"]
+	path = customer-profile-service
+	url = https://github.com/SferaOne/customer-profile-service.git
+[submodule "insurance-object-service"]
+	path = insurance-object-service
+	url = https://github.com/SferaOne/insurance-object-service.git
+[submodule "draft-service"]
+	path = draft-service
+	url = https://github.com/SferaOne/draft-service.git
+[submodule "policy-consistency-poc"]
+	path = policy-consistency-poc
+	url = https://github.com/SferaOne/policy-consistency-poc.git
+[submodule "mioasis-docx"]
+	path = mioasis-docx
+	url = https://github.com/SferaOne/mioasis-docx.git
+[submodule "mioasis-xlsx"]
+	path = mioasis-xlsx
+	url = https://github.com/SferaOne/mioasis-xlsx.git
+[submodule "file-stor-camel-"]
+	path = file-stor-camel-
+	url = https://github.com/SferaOne/file-stor-camel-.git
+[submodule "demetra-payment-poc"]
+	path = demetra-payment-poc
+	url = https://github.com/SferaOne/demetra-payment-poc.git
